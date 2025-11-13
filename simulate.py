@@ -32,15 +32,34 @@ class PositionObservation(Observation):
 # BAHAMAS_BOUNDS = {"min_lon": -79.5, "max_lon": -75.5, "min_lat": 23.0,  "max_lat": 27.0}
 BAHAMAS_BOUNDS = {"min_lon": -79.6, "max_lon": -78, "min_lat": 25.4,  "max_lat": 27}  # square must be > 1.5 on each side
 
-EARTH_RADIUS_KM = 6371.0; SAIL_SPEED_KNOTS = 10.0; GEBCO_FILE = "/Users/willychan/Downloads/gebco_2024/GEBCO_2024.nc"
-def load_gebco_data(filepath, bounds):
-    try:
-        ds = xr.open_dataset(filepath)
-        elev_var_name = next((var for var in ['elevation', 'band1', 'z'] if var in ds.variables), None)
-        if elev_var_name is None: raise ValueError("No elevation variable found.")
-        return ds.sel(lon=slice(bounds['min_lon'], bounds['max_lon']), lat=slice(bounds['min_lat'], bounds['max_lat'])).rename({elev_var_name: 'elevation'})
-    except Exception as e: print(f"❌ GEBCO Load Error: {e}"); return None
-gebco_data = load_gebco_data(GEBCO_FILE, BAHAMAS_BOUNDS)
+
+GEBCO_FILE = r"C:\Users\olinw\Downloads\gebco_2024\GEBCO_2024.nc"
+GEBCO_DATASET = None
+
+try:
+	GEBCO_DATASET = xr.open_dataset(GEBCO_FILE)
+except FileNotFoundError:
+	print(f"❌ GEBCO Load Error: File not found at {GEBCO_FILE}")
+except Exception as e:
+    print(f"❌ GEBCO Load Error: {e}")
+    GEBCO_DATASET = None
+
+EARTH_RADIUS_KM = 6371.0; SAIL_SPEED_KNOTS = 10.0
+def load_gebco_data(dataset, bounds):
+	if dataset is None:
+		return None
+	try:
+		elev_var_name = next((var for var in ['elevation', 'band1', 'z'] if var in dataset.variables), None)
+		if elev_var_name is None:
+			raise ValueError("No elevation variable found.")
+		return dataset.sel(
+			lon=slice(bounds['min_lon'], bounds['max_lon']),
+			lat=slice(bounds['min_lat'], bounds['max_lat'])
+		).rename({elev_var_name: 'elevation'})
+	except Exception as e:
+		print(f"❌ GEBCO Load Error: {e}")
+		return None
+gebco_data = load_gebco_data(GEBCO_DATASET, BAHAMAS_BOUNDS)
 def haversine_distance(pos1, pos2):
     lat1, lon1 = pos1; lat2, lon2 = pos2; dlat = math.radians(lat2 - lat1); dlon = math.radians(lon2 - lon1)
     a = math.sin(dlat/2)**2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon/2)**2
@@ -128,53 +147,46 @@ class SailboatRewardModel(RewardModel):
         self.K_ALIGNMENT = 50.0
 
     def sample(self, state, action, next_state):
-        # Large penalty for hitting land (or the buffer)
+        # Large penalty for hitting land
         if is_on_land(next_state.position):
-            return -500
+            return -1000
 
-        # Large reward for arriving at the waypoint
-        if haversine_distance(next_state.position, self.destination) < self.arrival_radius_km:
-            return 200
+        old_position = state.position
+        old_dist = haversine_distance(old_position, self.destination)
+        new_dist = haversine_distance(next_state.position, self.destination)
 
-        # --- THE NEW CORE LOGIC: ANGLE MINIMIZATION ---
+        # Success: reached destination
+        if new_dist < self.arrival_radius_km:
+            return 1000
 
-        # 1. Get the boat's velocity vector from the new state
+        # Distance progress reward
+        distance_reduction = old_dist - new_dist
+        progress_reward = distance_reduction * 100
+
+        # Alignment reward
         velocity_vector = np.array(next_state.velocity)
-
-        # Calculate the magnitude (speed) of the velocity vector
         speed_mps = np.linalg.norm(velocity_vector)
 
-        # If the boat is not moving, there's no direction, so the alignment reward is zero.
         if speed_mps < 0.1:
-            return -1 # Just the action cost
+            alignment_reward = 0
+        else:
+            delta_lon = self.destination[1] - next_state.position[1]
+            delta_lat = self.destination[0] - next_state.position[0]
+            destination_vector = np.array([delta_lat, delta_lon])
 
-        # 2. Calculate the direction vector from the boat to the destination
-        current_pos = next_state.position
-        delta_lon = self.destination[1] - current_pos[1]
-        delta_lat = self.destination[0] - current_pos[0]
+            velocity_unit = velocity_vector / speed_mps
+            dest_unit = destination_vector / np.linalg.norm(destination_vector)
 
-        # This is a simplified but effective way to create the vector components
-        destination_vector = np.array([delta_lat, delta_lon])
+            cosine_similarity = np.dot(velocity_unit, dest_unit)
+            alignment_reward = self.K_ALIGNMENT * cosine_similarity
 
-        # 3. Normalize both vectors to get unit vectors (direction only)
-        velocity_unit_vector = velocity_vector / speed_mps
-        destination_unit_vector = destination_vector / np.linalg.norm(destination_vector)
+        # Failed movement penalty
+        failed_move_penalty = -10 if old_position == next_state.position else 0
 
-        # 4. Calculate the dot product, which is equal to cos(theta)
-        #    This value ranges from +1 (perfectly aligned) to -1 (perfectly opposed).
-        cosine_similarity = np.dot(velocity_unit_vector, destination_unit_vector)
+        # Time penalty
+        time_penalty = -1
 
-        # 5. Scale the result to get the final reward
-        alignment_reward = self.K_ALIGNMENT * cosine_similarity
-        # --- END NEW CORE LOGIC ---
-
-        # Penalty for not moving at all
-        failed_move_penalty = -5 if state == next_state else 0
-
-        # A small cost for every action taken
-        action_cost = -1
-
-        return alignment_reward + action_cost + failed_move_penalty
+        return progress_reward + alignment_reward + time_penalty + failed_move_penalty
 
 # --- Neural Network Model Definition (must match training script) ---
 class MLPPolicy(nn.Module):

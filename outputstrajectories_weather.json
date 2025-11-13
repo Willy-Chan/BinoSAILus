@@ -1,0 +1,1182 @@
+{
+  "bounds": {
+    "min_lat": 23.0,
+    "max_lat": 27.0,
+    "min_lon": -79.5,
+    "max_lon": -75.5
+  },
+  "ships": [
+    {
+      "mmsi": 205163000,
+      "segments": [
+        {
+          "start": {
+            "lat": 25.69295,
+            "lon": -77.33981,
+            "time": "2023-09-08T05:47:53+00:00",
+            "sog_knots": 10.1,
+            "cog_deg": 300.8
+          },
+          "destination": {
+            "lat": 26.27832,
+            "lon": -78.27419,
+            "time": "2023-09-08T11:41:54+00:00",
+            "sog_knots": 10.1,
+            "cog_deg": 276.9
+          },
+          "num_points": 131,
+          "wind_direction_deg": 100.0,
+          "wind_speed_knots": 5.5075614,
+          "points": [
+            {
+              "lat": 25.69295,
+              "lon": -77.33981,
+              "time": "2023-09-08T05:47:53+00:00",
+              "sog_knots": 10.1,
+              "cog_deg": 300.8,
+              "velocity_x_ms": -4.463056328687646,
+              "velocity_y_ms": 2.6605155337123128,
+              "wind_direction_deg": 111.0,
+              "wind_speed_knots": 4.9676044
+            },
+            {
+              "lat": 25.72813,
+              "lon": -77.39505,
+              "time": "2023-09-08T06:09:13+00:00",
+              "sog_knots": 10.2,
+              "cog_deg": 306.4,
+              "velocity_x_ms": -4.223542403807054,
+              "velocity_y_ms": 3.1138640141395353,
+              "wind_direction_deg": 111.0,
+              "wind_speed_knots": 4.9676044
+            },
+            {
+              "lat": 25.76636,
+              "lon": -77.45347,
+              "time": "2023-09-08T06:31:54+00:00",
+              "sog_knots": 10.3,
+              "cog_deg": 305.4,
+              "velocity_x_ms": -4.319177318581539,
+              "velocity_y_ms": 3.0694795512739677,
+              "wind_direction_deg": 115.0,
+              "wind_speed_knots": 5.561557100000001
+            },
+            {
+              "lat": 25.81304,
+              "lon": -77.52469,
+              "time": "2023-09-08T06:59:43+00:00",
+              "sog_knots": 10.2,
+              "cog_deg": 306.9,
+              "velocity_x_ms": -4.196208339397476,
+              "velocity_y_ms": 3.150602340454999,
+              "wind_direction_deg": 115.0,
+              "wind_speed_knots": 5.561557100000001
+            },
+            {
+              "lat": 25.87284,
+              "lon": -77.61196,
+              "time": "2023-09-08T07:34:34+00:00",
+              "sog_knots": 10.1,
+              "cog_deg": 306.3,
+              "velocity_x_ms": -4.187510189253859,
+              "velocity_y_ms": 3.076032040317276,
+              "wind_direction_deg": 117.0,
+              "wind_speed_knots": 5.6695485
+            },
+            {
+              "lat": 25.9104,
+              "lon": -77.66936,
+              "time": "2023-09-08T07:57:14+00:00",
+              "sog_knots": 10.2,
+              "cog_deg": 305.4,
+              "velocity_x_ms": -4.27724355820696,
+              "velocity_y_ms": 3.0396787789315014,
+              "wind_direction_deg": 117.0,
+              "wind_speed_knots": 5.6695485
+            },
+            {
+              "lat": 25.96066,
+              "lon": -77.74663,
+              "time": "2023-09-08T08:27:14+00:00",
+              "sog_knots": 10.3,
+              "cog_deg": 306.5,
+              "velocity_x_ms": -4.259455189674647,
+              "velocity_y_ms": 3.1518310411873225,
+              "wind_direction_deg": 117.0,
+              "wind_speed_knots": 5.6695485
+            },
+            {
+              "lat": 26.00657,
+              "lon": -77.81522,
+              "time": "2023-09-08T08:53:53+00:00",
+              "sog_knots": 10.4,
+              "cog_deg": 306.0,
+              "velocity_x_ms": -4.328416962003945,
+              "velocity_y_ms": 3.144779001835631,
+              "wind_direction_deg": 105.0,
+              "wind_speed_knots": 4.6436302
+            },
+            {
+              "lat": 26.05405,
+              "lon": -77.88837,
+              "time": "2023-09-08T09:21:23+00:00",
+              "sog_knots": 10.7,
+              "cog_deg": 305.4,
+              "velocity_x_ms": -4.48691236007985,
+              "velocity_y_ms": 3.18868264064383,
+              "wind_direction_deg": 105.0,
+              "wind_speed_knots": 4.6436302
+            },
+            {
+              "lat": 26.09278,
+              "lon": -77.94974,
+              "time": "2023-09-08T09:43:43+00:00",
+              "sog_knots": 10.8,
+              "cog_deg": 304.8,
+              "velocity_x_ms": -4.562301064430656,
+              "velocity_y_ms": 3.170881842629578,
+              "wind_direction_deg": 90.0,
+              "wind_speed_knots": 5.4535657
+            },
+            {
+              "lat": 26.27832,
+              "lon": -78.27419,
+              "time": "2023-09-08T11:41:54+00:00",
+              "sog_knots": 10.1,
+              "cog_deg": 276.9,
+              "velocity_x_ms": -5.158252385916672,
+              "velocity_y_ms": 0.6242171267662556,
+              "wind_direction_deg": 100.0,
+              "wind_speed_knots": 5.5075614
+            }
+          ]
+        },
+        {
+          "start": {
+            "lat": 26.33419,
+            "lon": -78.74311,
+            "time": "2023-09-08T14:06:53+00:00",
+            "sog_knots": 10.8,
+            "cog_deg": 277.2
+          },
+          "destination": {
+            "lat": 25.69405,
+            "lon": -79.49984,
+            "time": "2023-09-08T21:45:23+00:00",
+            "sog_knots": 8.3,
+            "cog_deg": 189.7
+          },
+          "num_points": 328,
+          "wind_direction_deg": 105.0,
+          "wind_speed_knots": 6.0475183999999995,
+          "points": [
+            {
+              "lat": 26.33419,
+              "lon": -78.74311,
+              "time": "2023-09-08T14:06:53+00:00",
+              "sog_knots": 10.8,
+              "cog_deg": 277.2,
+              "velocity_x_ms": -5.512184518352673,
+              "velocity_y_ms": 0.6963508440837525,
+              "wind_direction_deg": 154.0,
+              "wind_speed_knots": 4.9676044
+            },
+            {
+              "lat": 26.36676,
+              "lon": -79.03715,
+              "time": "2023-09-08T15:39:34+00:00",
+              "sog_knots": 9.2,
+              "cog_deg": 240.0,
+              "velocity_x_ms": -4.098798469985232,
+              "velocity_y_ms": -2.3664424000000004,
+              "wind_direction_deg": 126.0,
+              "wind_speed_knots": 4.5896345
+            },
+            {
+              "lat": 26.29286,
+              "lon": -79.19821,
+              "time": "2023-09-08T16:38:13+00:00",
+              "sog_knots": 9.9,
+              "cog_deg": 242.5,
+              "velocity_x_ms": -4.517542270529018,
+              "velocity_y_ms": -2.3516836555121285,
+              "wind_direction_deg": 114.0,
+              "wind_speed_knots": 5.2915786
+            },
+            {
+              "lat": 26.24425,
+              "lon": -79.29952,
+              "time": "2023-09-08T17:16:23+00:00",
+              "sog_knots": 9.6,
+              "cog_deg": 244.3,
+              "velocity_x_ms": -4.450115204707412,
+              "velocity_y_ms": -2.1416958154709245,
+              "wind_direction_deg": 114.0,
+              "wind_speed_knots": 5.2915786
+            },
+            {
+              "lat": 26.19235,
+              "lon": -79.39631,
+              "time": "2023-09-08T17:55:23+00:00",
+              "sog_knots": 9.2,
+              "cog_deg": 238.2,
+              "velocity_x_ms": -4.022444208268595,
+              "velocity_y_ms": -2.494021074778133,
+              "wind_direction_deg": 107.0,
+              "wind_speed_knots": 4.697625899999999
+            },
+            {
+              "lat": 26.12655,
+              "lon": -79.43915,
+              "time": "2023-09-08T18:32:05+00:00",
+              "sog_knots": 7.9,
+              "cog_deg": 185.7,
+              "velocity_x_ms": -0.4036461497632223,
+              "velocity_y_ms": -4.044012904301752,
+              "wind_direction_deg": 103.0,
+              "wind_speed_knots": 5.399570000000001
+            },
+            {
+              "lat": 26.04596,
+              "lon": -79.44857,
+              "time": "2023-09-08T19:08:24+00:00",
+              "sog_knots": 8.0,
+              "cog_deg": 185.4,
+              "velocity_x_ms": -0.38730765709463677,
+              "velocity_y_ms": -4.097287034546135,
+              "wind_direction_deg": 103.0,
+              "wind_speed_knots": 5.399570000000001
+            },
+            {
+              "lat": 25.96268,
+              "lon": -79.45695,
+              "time": "2023-09-08T19:45:45+00:00",
+              "sog_knots": 8.0,
+              "cog_deg": 188.1,
+              "velocity_x_ms": -0.5798863469031833,
+              "velocity_y_ms": -4.074493844562694,
+              "wind_direction_deg": 100.0,
+              "wind_speed_knots": 5.7235442
+            },
+            {
+              "lat": 25.883,
+              "lon": -79.46943,
+              "time": "2023-09-08T20:21:43+00:00",
+              "sog_knots": 8.1,
+              "cog_deg": 188.4,
+              "velocity_x_ms": -0.6087274541206661,
+              "velocity_y_ms": -4.122294250076373,
+              "wind_direction_deg": 100.0,
+              "wind_speed_knots": 5.7235442
+            },
+            {
+              "lat": 25.79973,
+              "lon": -79.4824,
+              "time": "2023-09-08T20:58:53+00:00",
+              "sog_knots": 8.1,
+              "cog_deg": 187.8,
+              "velocity_x_ms": -0.565526301757688,
+              "velocity_y_ms": -4.128442684552279,
+              "wind_direction_deg": 98.0,
+              "wind_speed_knots": 6.857453899999999
+            },
+            {
+              "lat": 25.71361,
+              "lon": -79.49642,
+              "time": "2023-09-08T21:36:54+00:00",
+              "sog_knots": 8.3,
+              "cog_deg": 189.0,
+              "velocity_x_ms": -0.6679572070451999,
+              "velocity_y_ms": -4.217315827719737,
+              "wind_direction_deg": 105.0,
+              "wind_speed_knots": 6.0475183999999995
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mmsi": 538009532,
+      "segments": [
+        {
+          "start": {
+            "lat": 24.8182,
+            "lon": -79.49822,
+            "time": "2023-09-08T01:12:18+00:00",
+            "sog_knots": 13.0,
+            "cog_deg": 31.6
+          },
+          "destination": {
+            "lat": 26.99819,
+            "lon": -79.31598,
+            "time": "2023-09-08T10:32:27+00:00",
+            "sog_knots": 14.4,
+            "cog_deg": 0.5
+          },
+          "num_points": 465,
+          "wind_direction_deg": 90.0,
+          "wind_speed_knots": 3.6717076,
+          "points": [
+            {
+              "lat": 24.8182,
+              "lon": -79.49822,
+              "time": "2023-09-08T01:12:18+00:00",
+              "sog_knots": 13.0,
+              "cog_deg": 31.6,
+              "velocity_x_ms": 3.50429827034133,
+              "velocity_y_ms": 5.696155541807717,
+              "wind_direction_deg": 131.0,
+              "wind_speed_knots": 4.4276474
+            },
+            {
+              "lat": 25.05915,
+              "lon": -79.43876,
+              "time": "2023-09-08T02:22:47+00:00",
+              "sog_knots": 13.4,
+              "cog_deg": 359.1,
+              "velocity_x_ms": -0.10827917097197193,
+              "velocity_y_ms": 6.892699159893298,
+              "wind_direction_deg": 122.0,
+              "wind_speed_knots": 4.3736517
+            },
+            {
+              "lat": 25.27537,
+              "lon": -79.44103,
+              "time": "2023-09-08T03:19:38+00:00",
+              "sog_knots": 13.7,
+              "cog_deg": 357.4,
+              "velocity_x_ms": -0.31971302379277505,
+              "velocity_y_ms": 7.040627496534177,
+              "wind_direction_deg": 114.0,
+              "wind_speed_knots": 4.697625899999999
+            },
+            {
+              "lat": 25.48281,
+              "lon": -79.45708,
+              "time": "2023-09-08T04:13:15+00:00",
+              "sog_knots": 14.1,
+              "cog_deg": 358.8,
+              "velocity_x_ms": -0.15190920178807715,
+              "velocity_y_ms": 7.252069552406422,
+              "wind_direction_deg": 111.0,
+              "wind_speed_knots": 5.8315356000000005
+            },
+            {
+              "lat": 25.68632,
+              "lon": -79.45,
+              "time": "2023-09-08T05:04:39+00:00",
+              "sog_knots": 14.3,
+              "cog_deg": 5.2,
+              "velocity_x_ms": 0.6667430353479136,
+              "velocity_y_ms": 7.3262725759307985,
+              "wind_direction_deg": 110.0,
+              "wind_speed_knots": 7.4514066
+            },
+            {
+              "lat": 25.88859,
+              "lon": -79.42248,
+              "time": "2023-09-08T05:55:51+00:00",
+              "sog_knots": 14.2,
+              "cog_deg": 5.4,
+              "velocity_x_ms": 0.6874710913429793,
+              "velocity_y_ms": 7.27268448631939,
+              "wind_direction_deg": 111.0,
+              "wind_speed_knots": 8.099355000000001
+            },
+            {
+              "lat": 26.10127,
+              "lon": -79.39219,
+              "time": "2023-09-08T06:49:45+00:00",
+              "sog_knots": 14.4,
+              "cog_deg": 4.6,
+              "velocity_x_ms": 0.5941131181550742,
+              "velocity_y_ms": 7.384131552219057,
+              "wind_direction_deg": 115.0,
+              "wind_speed_knots": 8.5853163
+            },
+            {
+              "lat": 26.30579,
+              "lon": -79.37371,
+              "time": "2023-09-08T07:40:33+00:00",
+              "sog_knots": 14.5,
+              "cog_deg": 4.8,
+              "velocity_x_ms": 0.6241896843111221,
+              "velocity_y_ms": 7.433276701014405,
+              "wind_direction_deg": 120.0,
+              "wind_speed_knots": 7.8293765
+            },
+            {
+              "lat": 26.52367,
+              "lon": -79.35188,
+              "time": "2023-09-08T08:34:45+00:00",
+              "sog_knots": 14.4,
+              "cog_deg": 5.4,
+              "velocity_x_ms": 0.6971537827703453,
+              "velocity_y_ms": 7.375116662183044,
+              "wind_direction_deg": 125.0,
+              "wind_speed_knots": 6.857453899999999
+            },
+            {
+              "lat": 26.756,
+              "lon": -79.33069,
+              "time": "2023-09-08T09:32:21+00:00",
+              "sog_knots": 14.5,
+              "cog_deg": 4.7,
+              "velocity_x_ms": 0.6112152249382541,
+              "velocity_y_ms": 7.434354795451162,
+              "wind_direction_deg": 118.0,
+              "wind_speed_knots": 5.021600100000001
+            },
+            {
+              "lat": 26.97288,
+              "lon": -79.31637,
+              "time": "2023-09-08T10:26:10+00:00",
+              "sog_knots": 14.4,
+              "cog_deg": 0.6,
+              "velocity_x_ms": 0.07757490971373435,
+              "velocity_y_ms": 7.40758741501063,
+              "wind_direction_deg": 118.0,
+              "wind_speed_knots": 5.021600100000001
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mmsi": 249279000,
+      "segments": [
+        {
+          "start": {
+            "lat": 26.99666,
+            "lon": -79.36707,
+            "time": "2023-09-08T09:12:10+00:00",
+            "sog_knots": 10.8,
+            "cog_deg": 190.0
+          },
+          "destination": {
+            "lat": 25.55949,
+            "lon": -79.49998,
+            "time": "2023-09-08T17:17:41+00:00",
+            "sog_knots": 10.7,
+            "cog_deg": 184.3
+          },
+          "num_points": 412,
+          "wind_direction_deg": 127.0,
+          "wind_speed_knots": 5.1295915,
+          "points": [
+            {
+              "lat": 26.99666,
+              "lon": -79.36707,
+              "time": "2023-09-08T09:12:10+00:00",
+              "sog_knots": 10.8,
+              "cog_deg": 190.0,
+              "velocity_x_ms": -0.9647884416062122,
+              "velocity_y_ms": -5.471587148658614,
+              "wind_direction_deg": 138.0,
+              "wind_speed_knots": 5.2375829
+            },
+            {
+              "lat": 26.8505,
+              "lon": -79.38903,
+              "time": "2023-09-08T10:01:20+00:00",
+              "sog_knots": 10.7,
+              "cog_deg": 180.6,
+              "velocity_x_ms": -0.057642467634510385,
+              "velocity_y_ms": -5.504248981987065,
+              "wind_direction_deg": 144.0,
+              "wind_speed_knots": 3.6177119
+            },
+            {
+              "lat": 26.70153,
+              "lon": -79.39039,
+              "time": "2023-09-08T10:50:50+00:00",
+              "sog_knots": 10.7,
+              "cog_deg": 180.4,
+              "velocity_x_ms": -0.03842870195815112,
+              "velocity_y_ms": -5.504416657979885,
+              "wind_direction_deg": 143.0,
+              "wind_speed_knots": 1.9438452000000002
+            },
+            {
+              "lat": 26.55146,
+              "lon": -79.39601,
+              "time": "2023-09-08T11:40:41+00:00",
+              "sog_knots": 10.7,
+              "cog_deg": 182.8,
+              "velocity_x_ms": -0.2688960394082626,
+              "velocity_y_ms": -5.4979791223477,
+              "wind_direction_deg": 160.0,
+              "wind_speed_knots": 5.1835872
+            },
+            {
+              "lat": 26.40643,
+              "lon": -79.40364,
+              "time": "2023-09-08T12:29:21+00:00",
+              "sog_knots": 10.5,
+              "cog_deg": 182.8,
+              "velocity_x_ms": -0.2638699452137157,
+              "velocity_y_ms": -5.3952131574440045,
+              "wind_direction_deg": 160.0,
+              "wind_speed_knots": 5.1835872
+            },
+            {
+              "lat": 26.26528,
+              "lon": -79.42134,
+              "time": "2023-09-08T13:17:50+00:00",
+              "sog_knots": 10.5,
+              "cog_deg": 189.6,
+              "velocity_x_ms": -0.9008284019239966,
+              "velocity_y_ms": -5.3260173255943375,
+              "wind_direction_deg": 156.0,
+              "wind_speed_knots": 5.2915786
+            },
+            {
+              "lat": 26.12432,
+              "lon": -79.44309,
+              "time": "2023-09-08T14:06:31+00:00",
+              "sog_knots": 10.5,
+              "cog_deg": 186.0,
+              "velocity_x_ms": -0.564627427951279,
+              "velocity_y_ms": -5.372071130378778,
+              "wind_direction_deg": 162.0,
+              "wind_speed_knots": 4.9136087
+            },
+            {
+              "lat": 25.98434,
+              "lon": -79.45954,
+              "time": "2023-09-08T14:54:01+00:00",
+              "sog_knots": 10.6,
+              "cog_deg": 186.2,
+              "velocity_x_ms": -0.588931977796388,
+              "velocity_y_ms": -5.4212109842036025,
+              "wind_direction_deg": 156.0,
+              "wind_speed_knots": 4.697625899999999
+            },
+            {
+              "lat": 25.84584,
+              "lon": -79.48367,
+              "time": "2023-09-08T15:41:10+00:00",
+              "sog_knots": 10.5,
+              "cog_deg": 182.7,
+              "velocity_x_ms": -0.25445312475314935,
+              "velocity_y_ms": -5.395665479766825,
+              "wind_direction_deg": 148.0,
+              "wind_speed_knots": 4.805617300000001
+            },
+            {
+              "lat": 25.70442,
+              "lon": -79.48923,
+              "time": "2023-09-08T16:28:51+00:00",
+              "sog_knots": 10.5,
+              "cog_deg": 183.3,
+              "velocity_x_ms": -0.310941416994471,
+              "velocity_y_ms": -5.392705053814965,
+              "wind_direction_deg": 148.0,
+              "wind_speed_knots": 4.805617300000001
+            },
+            {
+              "lat": 25.56351,
+              "lon": -79.49965,
+              "time": "2023-09-08T17:16:22+00:00",
+              "sog_knots": 10.7,
+              "cog_deg": 184.6,
+              "velocity_x_ms": -0.4414590530735626,
+              "velocity_y_ms": -5.486819972829437,
+              "wind_direction_deg": 127.0,
+              "wind_speed_knots": 5.1295915
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mmsi": 311000616,
+      "segments": [
+        {
+          "start": {
+            "lat": 26.52119,
+            "lon": -78.76916,
+            "time": "2023-09-08T00:58:09+00:00",
+            "sog_knots": 0.0,
+            "cog_deg": 272.8
+          },
+          "destination": {
+            "lat": 26.5212,
+            "lon": -78.76913,
+            "time": "2023-09-08T14:15:39+00:00",
+            "sog_knots": 0.0,
+            "cog_deg": 219.8
+          },
+          "num_points": 311,
+          "wind_direction_deg": 138.0,
+          "wind_speed_knots": 6.0475183999999995,
+          "points": [
+            {
+              "lat": 26.52119,
+              "lon": -78.76916,
+              "time": "2023-09-08T00:58:09+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 272.8,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 5.0,
+              "wind_speed_knots": 2.159828
+            },
+            {
+              "lat": 26.52117,
+              "lon": -78.76911,
+              "time": "2023-09-08T02:44:59+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 251.8,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 147.0,
+              "wind_speed_knots": 3.239742
+            },
+            {
+              "lat": 26.52117,
+              "lon": -78.76919,
+              "time": "2023-09-08T03:38:00+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 279.5,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 135.0,
+              "wind_speed_knots": 2.4838022
+            },
+            {
+              "lat": 26.52118,
+              "lon": -78.76907,
+              "time": "2023-09-08T04:56:39+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 270.7,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 137.0,
+              "wind_speed_knots": 3.1857463000000004
+            },
+            {
+              "lat": 26.52125,
+              "lon": -78.7691,
+              "time": "2023-09-08T06:04:59+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 297.1,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 143.0,
+              "wind_speed_knots": 3.8876904000000003
+            },
+            {
+              "lat": 26.5212,
+              "lon": -78.7691,
+              "time": "2023-09-08T06:59:29+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 255.8,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 153.0,
+              "wind_speed_knots": 4.805617300000001
+            },
+            {
+              "lat": 26.52127,
+              "lon": -78.76908,
+              "time": "2023-09-08T07:54:10+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 70.3,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 153.0,
+              "wind_speed_knots": 3.0237591999999998
+            },
+            {
+              "lat": 26.52118,
+              "lon": -78.76905,
+              "time": "2023-09-08T08:49:10+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 333.4,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 153.0,
+              "wind_speed_knots": 3.8876904000000003
+            },
+            {
+              "lat": 26.52117,
+              "lon": -78.76913,
+              "time": "2023-09-08T10:12:11+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 243.9,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 144.0,
+              "wind_speed_knots": 2.6457893
+            },
+            {
+              "lat": 26.52117,
+              "lon": -78.76904,
+              "time": "2023-09-08T11:48:49+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 307.9,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 118.0,
+              "wind_speed_knots": 3.2937377
+            },
+            {
+              "lat": 26.5212,
+              "lon": -78.76913,
+              "time": "2023-09-08T14:15:39+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 219.8,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 138.0,
+              "wind_speed_knots": 6.0475183999999995
+            }
+          ]
+        },
+        {
+          "start": {
+            "lat": 26.52123,
+            "lon": -78.76907,
+            "time": "2023-09-08T14:46:20+00:00",
+            "sog_knots": 0.0,
+            "cog_deg": 299.4
+          },
+          "destination": {
+            "lat": 26.52123,
+            "lon": -78.76908,
+            "time": "2023-09-08T17:03:49+00:00",
+            "sog_knots": 0.1,
+            "cog_deg": 300.5
+          },
+          "num_points": 23,
+          "wind_direction_deg": 143.0,
+          "wind_speed_knots": 6.8034582,
+          "points": [
+            {
+              "lat": 26.52123,
+              "lon": -78.76907,
+              "time": "2023-09-08T14:46:20+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 299.4,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 141.0,
+              "wind_speed_knots": 6.7494625
+            },
+            {
+              "lat": 26.52123,
+              "lon": -78.7691,
+              "time": "2023-09-08T15:01:40+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 258.0,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 141.0,
+              "wind_speed_knots": 6.7494625
+            },
+            {
+              "lat": 26.52123,
+              "lon": -78.76912,
+              "time": "2023-09-08T15:14:39+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 252.2,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 141.0,
+              "wind_speed_knots": 6.7494625
+            },
+            {
+              "lat": 26.52128,
+              "lon": -78.76907,
+              "time": "2023-09-08T15:23:49+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 274.0,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 141.0,
+              "wind_speed_knots": 6.7494625
+            },
+            {
+              "lat": 26.52122,
+              "lon": -78.76911,
+              "time": "2023-09-08T15:32:49+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 252.8,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 136.0,
+              "wind_speed_knots": 7.559398
+            },
+            {
+              "lat": 26.52114,
+              "lon": -78.76912,
+              "time": "2023-09-08T15:54:19+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 265.5,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 136.0,
+              "wind_speed_knots": 7.559398
+            },
+            {
+              "lat": 26.5212,
+              "lon": -78.769,
+              "time": "2023-09-08T15:57:30+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 267.4,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 136.0,
+              "wind_speed_knots": 7.559398
+            },
+            {
+              "lat": 26.5212,
+              "lon": -78.7691,
+              "time": "2023-09-08T16:03:19+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 276.1,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 136.0,
+              "wind_speed_knots": 7.559398
+            },
+            {
+              "lat": 26.52122,
+              "lon": -78.76909,
+              "time": "2023-09-08T16:10:50+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 277.7,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 136.0,
+              "wind_speed_knots": 7.559398
+            },
+            {
+              "lat": 26.52126,
+              "lon": -78.76909,
+              "time": "2023-09-08T16:30:49+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 270.6,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 143.0,
+              "wind_speed_knots": 6.8034582
+            },
+            {
+              "lat": 26.5212,
+              "lon": -78.76908,
+              "time": "2023-09-08T16:50:29+00:00",
+              "sog_knots": 0.1,
+              "cog_deg": 300.5,
+              "velocity_x_ms": -0.04432599518141803,
+              "velocity_y_ms": 0.02611000655949564,
+              "wind_direction_deg": 143.0,
+              "wind_speed_knots": 6.8034582
+            },
+            {
+              "lat": 26.52123,
+              "lon": -78.76908,
+              "time": "2023-09-08T17:03:49+00:00",
+              "sog_knots": 0.1,
+              "cog_deg": 300.5,
+              "velocity_x_ms": -0.04432599518141803,
+              "velocity_y_ms": 0.02611000655949564,
+              "wind_direction_deg": 143.0,
+              "wind_speed_knots": 6.8034582
+            }
+          ]
+        },
+        {
+          "start": {
+            "lat": 26.52126,
+            "lon": -78.7691,
+            "time": "2023-09-08T18:24:20+00:00",
+            "sog_knots": 0.0,
+            "cog_deg": 289.1
+          },
+          "destination": {
+            "lat": 26.52118,
+            "lon": -78.7691,
+            "time": "2023-09-08T23:55:10+00:00",
+            "sog_knots": 0.0,
+            "cog_deg": 251.4
+          },
+          "num_points": 72,
+          "wind_direction_deg": 105.0,
+          "wind_speed_knots": 4.6436302,
+          "points": [
+            {
+              "lat": 26.52126,
+              "lon": -78.7691,
+              "time": "2023-09-08T18:24:20+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 289.1,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 143.0,
+              "wind_speed_knots": 7.775380800000001
+            },
+            {
+              "lat": 26.52122,
+              "lon": -78.76918,
+              "time": "2023-09-08T19:24:40+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 234.0,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 139.0,
+              "wind_speed_knots": 7.4514066
+            },
+            {
+              "lat": 26.52124,
+              "lon": -78.7691,
+              "time": "2023-09-08T19:44:09+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 282.2,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 135.0,
+              "wind_speed_knots": 7.721385100000001
+            },
+            {
+              "lat": 26.52132,
+              "lon": -78.76913,
+              "time": "2023-09-08T20:16:10+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 265.9,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 135.0,
+              "wind_speed_knots": 7.721385100000001
+            },
+            {
+              "lat": 26.52117,
+              "lon": -78.76909,
+              "time": "2023-09-08T21:03:00+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 223.7,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 126.0,
+              "wind_speed_knots": 7.2354238
+            },
+            {
+              "lat": 26.5212,
+              "lon": -78.76914,
+              "time": "2023-09-08T21:17:20+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 241.8,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 126.0,
+              "wind_speed_knots": 7.2354238
+            },
+            {
+              "lat": 26.52124,
+              "lon": -78.76913,
+              "time": "2023-09-08T21:41:10+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 240.7,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 121.0,
+              "wind_speed_knots": 7.9373679
+            },
+            {
+              "lat": 26.52122,
+              "lon": -78.76913,
+              "time": "2023-09-08T22:04:49+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 236.7,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 121.0,
+              "wind_speed_knots": 7.9373679
+            },
+            {
+              "lat": 26.52118,
+              "lon": -78.76909,
+              "time": "2023-09-08T22:21:29+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 285.1,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 121.0,
+              "wind_speed_knots": 7.9373679
+            },
+            {
+              "lat": 26.5212,
+              "lon": -78.76909,
+              "time": "2023-09-08T22:49:09+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 283.5,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 117.0,
+              "wind_speed_knots": 7.3974109
+            },
+            {
+              "lat": 26.52126,
+              "lon": -78.76909,
+              "time": "2023-09-08T23:39:29+00:00",
+              "sog_knots": 0.0,
+              "cog_deg": 274.1,
+              "velocity_x_ms": 0.0,
+              "velocity_y_ms": 0.0,
+              "wind_direction_deg": 105.0,
+              "wind_speed_knots": 4.6436302
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mmsi": 477849700,
+      "segments": [
+        {
+          "start": {
+            "lat": 25.18337,
+            "lon": -79.49987,
+            "time": "2023-09-08T14:16:46+00:00",
+            "sog_knots": 13.2,
+            "cog_deg": 15.4
+          },
+          "destination": {
+            "lat": 26.99859,
+            "lon": -79.3361,
+            "time": "2023-09-08T22:21:26+00:00",
+            "sog_knots": 13.5,
+            "cog_deg": 6.2
+          },
+          "num_points": 388,
+          "wind_direction_deg": 93.0,
+          "wind_speed_knots": 7.0194410000000005,
+          "points": [
+            {
+              "lat": 25.18337,
+              "lon": -79.49987,
+              "time": "2023-09-08T14:16:46+00:00",
+              "sog_knots": 13.2,
+              "cog_deg": 15.4,
+              "velocity_x_ms": 1.803301517217864,
+              "velocity_y_ms": 6.546844868992726,
+              "wind_direction_deg": 159.0,
+              "wind_speed_knots": 3.779699
+            },
+            {
+              "lat": 25.34152,
+              "lon": -79.48059,
+              "time": "2023-09-08T15:00:08+00:00",
+              "sog_knots": 13.3,
+              "cog_deg": 3.6,
+              "velocity_x_ms": 0.4296193401822192,
+              "velocity_y_ms": 6.828603868318066,
+              "wind_direction_deg": 148.0,
+              "wind_speed_knots": 2.9697635
+            },
+            {
+              "lat": 25.505,
+              "lon": -79.46669,
+              "time": "2023-09-08T15:43:57+00:00",
+              "sog_knots": 13.5,
+              "cog_deg": 4.9,
+              "velocity_x_ms": 0.5932200186874756,
+              "velocity_y_ms": 6.919612103974069,
+              "wind_direction_deg": 129.0,
+              "wind_speed_knots": 3.7257033
+            },
+            {
+              "lat": 25.67528,
+              "lon": -79.45171,
+              "time": "2023-09-08T16:28:46+00:00",
+              "sog_knots": 13.8,
+              "cog_deg": 4.4,
+              "velocity_x_ms": 0.5446534831382868,
+              "velocity_y_ms": 7.078403723719436,
+              "wind_direction_deg": 129.0,
+              "wind_speed_knots": 3.7257033
+            },
+            {
+              "lat": 25.8563,
+              "lon": -79.43512,
+              "time": "2023-09-08T17:15:57+00:00",
+              "sog_knots": 13.8,
+              "cog_deg": 4.6,
+              "velocity_x_ms": 0.5693584048986128,
+              "velocity_y_ms": 7.076459404209929,
+              "wind_direction_deg": 118.0,
+              "wind_speed_knots": 4.5896345
+            },
+            {
+              "lat": 26.02889,
+              "lon": -79.41956,
+              "time": "2023-09-08T18:01:18+00:00",
+              "sog_knots": 13.6,
+              "cog_deg": 5.0,
+              "velocity_x_ms": 0.6097797853402369,
+              "velocity_y_ms": 6.969814839605495,
+              "wind_direction_deg": 102.0,
+              "wind_speed_knots": 4.5896345
+            },
+            {
+              "lat": 26.20009,
+              "lon": -79.40357,
+              "time": "2023-09-08T18:46:56+00:00",
+              "sog_knots": 13.4,
+              "cog_deg": 5.3,
+              "velocity_x_ms": 0.6367612261440116,
+              "velocity_y_ms": 6.864077594880446,
+              "wind_direction_deg": 97.0,
+              "wind_speed_knots": 4.697625899999999
+            },
+            {
+              "lat": 26.36454,
+              "lon": -79.38696,
+              "time": "2023-09-08T19:31:17+00:00",
+              "sog_knots": 13.4,
+              "cog_deg": 4.3,
+              "velocity_x_ms": 0.5168695723221425,
+              "velocity_y_ms": 6.874145178338008,
+              "wind_direction_deg": 88.0,
+              "wind_speed_knots": 5.615552800000001
+            },
+            {
+              "lat": 26.53465,
+              "lon": -79.36067,
+              "time": "2023-09-08T20:17:26+00:00",
+              "sog_knots": 13.5,
+              "cog_deg": 1.1,
+              "velocity_x_ms": 0.13332612228119325,
+              "velocity_y_ms": 6.9437141217905465,
+              "wind_direction_deg": 88.0,
+              "wind_speed_knots": 5.615552800000001
+            },
+            {
+              "lat": 26.79621,
+              "lon": -79.35451,
+              "time": "2023-09-08T21:27:06+00:00",
+              "sog_knots": 13.5,
+              "cog_deg": 0.9,
+              "velocity_x_ms": 0.10908722448668745,
+              "velocity_y_ms": 6.944137213325338,
+              "wind_direction_deg": 87.0,
+              "wind_speed_knots": 6.4254883000000005
+            },
+            {
+              "lat": 26.96499,
+              "lon": -79.34021,
+              "time": "2023-09-08T22:12:17+00:00",
+              "sog_knots": 13.4,
+              "cog_deg": 6.3,
+              "velocity_x_ms": 0.7564589163279529,
+              "velocity_y_ms": 6.851919146893672,
+              "wind_direction_deg": 93.0,
+              "wind_speed_knots": 7.0194410000000005
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
