@@ -20,20 +20,35 @@ EARTH_RADIUS_KM = 6371.0
 SAIL_SPEED_KNOTS = 10.0
 BAHAMAS_BOUNDS = {"min_lon": -79.5, "max_lon": -75.5, "min_lat": 23.0, "max_lat": 27.0}
 WIND_DIRECTIONS = {"N": 0, "E": 90, "S": 180, "W": 270}
-GEBCO_FILE = "/Users/willychan/Downloads/gebco_2024/GEBCO_2024.nc"
+GEBCO_FILE = r"C:\Users\olinw\Downloads\gebco_2024\GEBCO_2024.nc"
+GEBCO_DATASET = None
+
+try:
+	GEBCO_DATASET = xr.open_dataset(GEBCO_FILE)
+except FileNotFoundError:
+	print(f"⚠️  GEBCO Load Error: File not found at {GEBCO_FILE}")
+except Exception as e:
+    print(f"⚠️  GEBCO Load Error: {e}")
+    GEBCO_DATASET = None
 
 # Load GEBCO data
-def load_gebco_data(filepath, bounds):
+def load_gebco_data(dataset, bounds):
+    if dataset is None:
+        return None
     try:
-        ds = xr.open_dataset(filepath)
+        ds = dataset
         elev_var_name = next((var for var in ['elevation', 'band1', 'z'] if var in ds.variables), None)
-        if elev_var_name is None: raise ValueError("No elevation variable found.")
-        return ds.sel(lon=slice(bounds['min_lon'], bounds['max_lon']), lat=slice(bounds['min_lat'], bounds['max_lat'])).rename({elev_var_name: 'elevation'})
+        if elev_var_name is None:
+            raise ValueError("No elevation variable found.")
+        return ds.sel(
+            lon=slice(bounds['min_lon'], bounds['max_lon']),
+            lat=slice(bounds['min_lat'], bounds['max_lat'])
+        ).rename({elev_var_name: 'elevation'})
     except Exception as e:
         print(f"⚠️  GEBCO Load Error: {e}")
         return None
 
-gebco_data = load_gebco_data(GEBCO_FILE, BAHAMAS_BOUNDS)
+gebco_data = load_gebco_data(GEBCO_DATASET, BAHAMAS_BOUNDS)
 
 def haversine_distance(pos1, pos2):
     lat1, lon1 = pos1
@@ -445,11 +460,11 @@ if __name__ == "__main__":
         save_path="models/action_headings_finetuned.pt"
     )
     
-    print("\n" + "="*60)
-    print("Running final simulation with fine-tuned model...")
-    print("="*60 + "\n")
+    # print("\n" + "="*60)
+    # print("Running final simulation with fine-tuned model...")
+    # print("="*60 + "\n")
     
-    # Run simulation with fine-tuned model
-    import subprocess
-    subprocess.run(["python", "simulate.py", "--model", "models/action_headings_finetuned.pt", "--max_steps", "150"])
+    # # Run simulation with fine-tuned model
+    # import subprocess
+    # subprocess.run(["python", "simulate.py", "--model", "models/action_headings_finetuned.pt", "--max_steps", "150"])
 

@@ -258,7 +258,9 @@ def main():
         results.append({"mmsi": mmsi, "segments": segments})
         print(f"MMSI {mmsi}: {len(segments)} segments")
 
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     with open(output_path, "w") as f:
         json.dump({"bounds": bounds, "ships": results}, f, indent=2)
     print(f"Wrote {output_path}")
