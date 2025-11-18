@@ -71,13 +71,6 @@ The end result is a neural policy that takes the current state (position, veloci
      - PNG frames: `simulation_frames/` (deleted after video is created)  
      - Video: `simulation_results/simulation_video.mp4`
 
-5. **(Optional) Model-based MPC baseline**  
-   - A separate script (e.g., `simulate_mpc.py`) implements a **random-shooting MPC**:  
-     - Samples many random heading sequences.  
-     - Rolls them forward with the deterministic dynamics and reward.  
-     - Chooses the first action of the best sequence.  
-   - This provides a **non-learned, model-based baseline** for comparison against the neural policy.
-
 ---
 
 ## How to Run (Essential Commands)
