@@ -10,6 +10,19 @@ import contextily as ctx
 import matplotlib.patches as patches
 import torch
 import torch.nn as nn
+from collections import deque
+
+def _normalize_state_dict_keys(state_dict: dict) -> dict:
+    """
+    Strip '_orig_mod.' prefix that appears when saving from a torch.compile'd model,
+    so checkpoints can be loaded in non-compiled models (e.g., Colab or CPU).
+    """
+    if not state_dict:
+        return state_dict
+    needs_strip = any(k.startswith("_orig_mod.") for k in state_dict.keys())
+    if not needs_strip:
+        return state_dict
+    return {k.replace("_orig_mod.", ""): v for k, v in state_dict.items()}
 
 # --- STEP 3 & 4: Domain, Models, and Helper Functions (Unchanged) ---
 GRID_RESOLUTION = 0.01; VELOCITY_RESOLUTION = 0.5
@@ -212,7 +225,8 @@ class NeuralSailboatPolicy(RolloutPolicy):
         input_dim = checkpoint["input_dim"]
         
         self.model = MLPPolicy(input_dim, self.num_actions).to(self.device)
-        self.model.load_state_dict(checkpoint["model"])
+        model_sd = _normalize_state_dict_keys(checkpoint["model"])
+        self.model.load_state_dict(model_sd, strict=False)
         self.model.eval()
         
         # Precompute normalization parameters (must match training)
@@ -222,6 +236,10 @@ class NeuralSailboatPolicy(RolloutPolicy):
         
         # Compute action angle mapping
         self.action_angles = np.arange(0, 360, 360.0 / self.num_actions)
+        
+        # Simple state to help avoid loops and encourage smooth turns
+        self.prev_heading = None
+        self.recent_cells = deque(maxlen=400)  # store quantized recent positions for loop-avoidance
         
     def _extract_features(self, state):
         """Extract feature vector from state matching training format."""
@@ -282,17 +300,187 @@ class NeuralSailboatPolicy(RolloutPolicy):
         return feat
     
     def get_best_action(self, state):
-        """Query the neural network and return the best action."""
+        """
+        Obstacle-aware neural policy:
+        - Queries the NN for logits over discrete headings.
+        - For each heading, performs a deterministic one-step lookahead using the same kinematics
+          as the environment to predict the next (lat, lon).
+        - Computes a composite score per heading:
+            score = w_logit*model_confidence
+                    + w_prog*progress_toward_goal_km
+                    + w_clear*clearance_from_immediate_land
+                    - w_turn*turn_smoothness_penalty
+                    - w_loop*recent_cell_revisit_penalty
+          Unsafe next steps (onto land) receive a large negative bump, but we still evaluate all
+          headings and pick the highest scoring one to encourage routing around obstacles instead
+          of getting stuck.
+        - Maintains lightweight state (prev_heading, recent quantized positions) to discourage
+          oscillations and promote smooth avoidance near coastlines.
+        """
         feat = self._extract_features(state)
         x = torch.from_numpy(feat).unsqueeze(0).to(self.device)
         
         with torch.no_grad():
-            logits = self.model(x)
-            action_idx = logits.argmax(dim=1).item()
+            logits = self.model(x).squeeze(0).cpu().numpy().astype(np.float64)
         
-        # Map discrete action index to continuous heading
-        heading = self.action_angles[action_idx]
-        return SailboatAction(heading)
+        # Normalize logits for comparability in a weighted score
+        logit_mean = logits.mean()
+        logit_std = logits.std() if logits.std() > 1e-6 else 1.0
+        norm_logits = (logits - logit_mean) / logit_std
+        
+        # Score each heading using a blend of: model confidence, progress, clearance, smoothness, loop-avoid
+        best_idx = None
+        best_score = -1e18
+        for idx, heading in enumerate(self.action_angles):
+            score, safe, pred_pos = self._score_heading(state, heading, norm_logits[idx])
+            if score > best_score:
+                best_score = score
+                best_idx = idx
+                best_pred_pos = pred_pos
+        
+        chosen_heading = self.action_angles[int(best_idx)]
+        
+        # Update loop-avoid memory
+        lat_q = round(best_pred_pos[0] / GRID_RESOLUTION) * GRID_RESOLUTION
+        lon_q = round(best_pred_pos[1] / GRID_RESOLUTION) * GRID_RESOLUTION
+        self.recent_cells.append((lat_q, lon_q))
+        self.prev_heading = chosen_heading
+        
+        return SailboatAction(chosen_heading)
+    
+    def _predict_next(self, position, velocity, wind_direction, heading_deg: float):
+        """Deterministic one-step kinematic update; returns (new_lat, new_lon, new_vx, new_vy)."""
+        # Reuse simple kinematics from TransitionModel
+        boat_heading_math_rad = math.radians((90 - heading_deg + 360) % 360)
+        relative_wind_angle = abs(heading_deg - wind_direction) % 360
+        if relative_wind_angle > 180:
+            relative_wind_angle = 360 - relative_wind_angle
+        
+        # Speed multiplier based on wind angle (same table as env)
+        if relative_wind_angle <= 45:       speed_mult = 0.0
+        elif relative_wind_angle <= 80:     speed_mult = 0.7
+        elif relative_wind_angle <= 110:    speed_mult = 1.0
+        elif relative_wind_angle <= 160:    speed_mult = 1.0
+        else:                               speed_mult = 1.0
+        
+        target_speed_mps = (SAIL_SPEED_KNOTS * speed_mult) * 0.514444
+        target_vx = target_speed_mps * math.cos(boat_heading_math_rad)
+        target_vy = target_speed_mps * math.sin(boat_heading_math_rad)
+        
+        # Momentum + small noise ignored for mask; use deterministic blend
+        new_vx = (0.3 * velocity[0]) + (0.7 * target_vx)
+        new_vy = (0.3 * velocity[1]) + (0.7 * target_vy)
+        
+        meters_per_deg_lat = 111132.954
+        meters_per_deg_lon = 111320 * math.cos(math.radians(position[0]))
+        
+        new_lat = position[0] + (new_vy * 60) / meters_per_deg_lat
+        new_lon = position[1] + (new_vx * 60) / meters_per_deg_lon
+        
+        # Clip to bounds (consistent with env)
+        new_lat = max(BAHAMAS_BOUNDS["min_lat"], min(BAHAMAS_BOUNDS["max_lat"], new_lat))
+        new_lon = max(BAHAMAS_BOUNDS["min_lon"], min(BAHAMAS_BOUNDS["max_lon"], new_lon))
+        return new_lat, new_lon, new_vx, new_vy
+    
+    def _predict_next_position(self, state, heading_deg: float):
+        """Compatibility wrapper: returns only (lat, lon)."""
+        nl, nn, _, _ = self._predict_next(state.position, state.velocity, state.wind_direction, heading_deg)
+        return nl, nn
+        return new_lat, new_lon
+    
+    def _heading_is_safe(self, state, heading_deg: float) -> bool:
+        """One-step lookahead: ensure heading doesn't step onto land."""
+        new_lat, new_lon = self._predict_next_position(state, heading_deg)
+        # Use existing land check
+        return not is_on_land((new_lat, new_lon))
+    
+    def _multi_step_clearance(self, state, heading_deg: float, horizon: int = 3):
+        """
+        Returns (steps_clear, cum_progress_km):
+        - steps_clear: number of safe steps (0..horizon) before hitting land
+        - cum_progress_km: cumulative reduction in distance to destination over steps_clear
+        """
+        pos = state.position
+        vel = state.velocity
+        wind_dir = state.wind_direction
+        old_dist = haversine_distance(pos, self.destination)
+        cum_prog = 0.0
+        steps_clear = 0
+        for _ in range(horizon):
+            nl, nn, nvx, nvy = self._predict_next(pos, vel, wind_dir, heading_deg)
+            if is_on_land((nl, nn)):
+                break
+            new_dist = haversine_distance((nl, nn), self.destination)
+            cum_prog += (old_dist - new_dist)
+            old_dist = new_dist
+            pos = (nl, nn)
+            vel = (nvx, nvy)
+            steps_clear += 1
+        return steps_clear, cum_prog
+    
+    def _score_heading(self, state, heading_deg: float, norm_logit: float):
+        """
+        Composite scoring:
+        score = w_logit*norm_logit
+              + w_prog*cum_progress_km_over_horizon
+              + w_clear_immediate*immediate_clearance
+              + w_clear_steps*(steps_clear/horizon)
+              - w_turn*turn_penalty
+              - w_loop*loop_penalty
+        """
+        # Weights (tune if desired)
+        w_logit = 0.8
+        w_prog = 150.0          # km progress strongly weighted
+        w_clear_immediate = 25.0
+        w_clear_steps = 40.0     # encourage headings that remain clear across horizon
+        w_turn = 0.3            # prefer smoother turns
+        w_loop = 35.0           # avoid revisiting recent cells
+        horizon = 3
+        
+        old_pos = state.position
+        old_dist = haversine_distance(old_pos, self.destination)
+        
+        # Predict next position for this heading
+        new_lat, new_lon = self._predict_next_position(state, heading_deg)
+        new_pos = (new_lat, new_lon)
+        safe = not is_on_land(new_pos)
+        
+        # Multi-step clearance and cumulative progress
+        steps_clear, cum_prog = self._multi_step_clearance(state, heading_deg, horizon=horizon)
+        
+        # Clearance component: check if one more step would hit land
+        # (cheap proxy for obstacle avoidance around headlands)
+        next2_lat, next2_lon = self._predict_next_position(
+            SailboatState(new_pos, state.velocity, state.wind_direction), heading_deg
+        )
+        clearance_immediate = 0.0 if is_on_land((next2_lat, next2_lon)) else 1.0
+        
+        # Smoothness component
+        if self.prev_heading is None:
+            turn_penalty = 0.0
+        else:
+            dh = abs(((heading_deg - self.prev_heading + 180) % 360) - 180)  # shortest angular difference
+            turn_penalty = (dh / 180.0)  # 0..1
+        
+        # Loop-avoid component: penalize returning to recent cells
+        lat_q = round(new_lat / GRID_RESOLUTION) * GRID_RESOLUTION
+        lon_q = round(new_lon / GRID_RESOLUTION) * GRID_RESOLUTION
+        loop_penalty = 1.0 if (lat_q, lon_q) in self.recent_cells else 0.0
+        
+        # Unsafe actions get a big negative bump but still considered if nothing else works
+        unsafe_penalty = -5000.0 if not safe else 0.0
+        
+        score = (
+            w_logit * norm_logit
+            + w_prog * cum_prog
+            + w_clear_immediate * clearance_immediate
+            + w_clear_steps * (steps_clear / max(1, horizon))
+            - w_turn * turn_penalty
+            - w_loop * loop_penalty
+            + unsafe_penalty
+        )
+        return score, safe, new_pos
+
     
     def sample(self, state):
         return self.get_best_action(state)
@@ -491,7 +679,15 @@ class SailboatProblem(POMDP):
 
 # STEP 7: Main Simulation
 
-def run_one_simulation(visualize=True, model_path="models/action_headings.pt", max_steps=100):
+def run_one_simulation(
+    visualize=True,
+    model_path="models/action_headings.pt",
+    max_steps=100,
+    start_lat=None,
+    start_lon=None,
+    dest_lat=None,
+    dest_lon=None,
+):
     # Local folder for individual frame images
     FRAMES_DIR = os.path.join(os.getcwd(), "simulation_frames")
 
@@ -512,14 +708,46 @@ def run_one_simulation(visualize=True, model_path="models/action_headings.pt", m
     if gebco_data is None: print("Cannot create land buffer because GEBCO data failed to load."); return
     buffer_manager = BufferManager(gebco_data, buffer_km=1.5)
     
-    # Generate random start and destination that are in water and far apart
-    start, final_destination = None, None
-    while True:
-        start = (random.uniform(BAHAMAS_BOUNDS["min_lat"], BAHAMAS_BOUNDS["max_lat"]), random.uniform(BAHAMAS_BOUNDS["min_lon"], BAHAMAS_BOUNDS["max_lon"]))
-        if not buffer_manager.is_in_buffer(start): break
-    while True:
-        final_destination = (random.uniform(BAHAMAS_BOUNDS["min_lat"], BAHAMAS_BOUNDS["max_lat"]), random.uniform(BAHAMAS_BOUNDS["min_lon"], BAHAMAS_BOUNDS["max_lon"]))
-        if not buffer_manager.is_in_buffer(final_destination) and haversine_distance(start, final_destination) > 150: break
+    # Helper to validate and possibly adjust a provided coordinate
+    def _validate_point(label, lat, lon):
+        if lat is None or lon is None:
+            return None
+        # Bounds check
+        if not (BAHAMAS_BOUNDS["min_lat"] <= lat <= BAHAMAS_BOUNDS["max_lat"] and
+                BAHAMAS_BOUNDS["min_lon"] <= lon <= BAHAMAS_BOUNDS["max_lon"]):
+            print(f"⚠️  {label} ({lat:.4f}, {lon:.4f}) outside Bahamas bounds. Falling back to random.")
+            return None
+        # Land/buffer check
+        if buffer_manager.is_in_buffer((lat, lon)) or is_on_land((lat, lon)):
+            print(f"⚠️  {label} ({lat:.4f}, {lon:.4f}) is on/too close to land. Falling back to random.")
+            return None
+        return (lat, lon)
+
+    # Start point
+    start = _validate_point("Start", start_lat, start_lon)
+    if start is None:
+        while True:
+            candidate = (
+                random.uniform(BAHAMAS_BOUNDS["min_lat"], BAHAMAS_BOUNDS["max_lat"]),
+                random.uniform(BAHAMAS_BOUNDS["min_lon"], BAHAMAS_BOUNDS["max_lon"]),
+            )
+            if not buffer_manager.is_in_buffer(candidate) and not is_on_land(candidate):
+                start = candidate
+                break
+
+    # Destination
+    final_destination = _validate_point("Destination", dest_lat, dest_lon)
+    if final_destination is None:
+        while True:
+            candidate = (
+                random.uniform(BAHAMAS_BOUNDS["min_lat"], BAHAMAS_BOUNDS["max_lat"]),
+                random.uniform(BAHAMAS_BOUNDS["min_lon"], BAHAMAS_BOUNDS["max_lon"]),
+            )
+            if (not buffer_manager.is_in_buffer(candidate)
+                    and not is_on_land(candidate)
+                    and haversine_distance(start, candidate) > 150):
+                final_destination = candidate
+                break
     
     # Just use the final destination as the only waypoint
     # The neural network will figure out how to get there
@@ -612,6 +840,14 @@ if __name__ == "__main__":
                        help="Path to model checkpoint (default: models/action_headings.pt)")
     parser.add_argument("--max_steps", type=int, default=100,
                        help="Maximum simulation steps (default: 100)")
+    parser.add_argument("--start_lat", type=float, default=None,
+                        help="Optional start latitude (deg). If omitted, chosen randomly in Bahamas bounds.")
+    parser.add_argument("--start_lon", type=float, default=None,
+                        help="Optional start longitude (deg). If omitted, chosen randomly in Bahamas bounds.")
+    parser.add_argument("--dest_lat", type=float, default=None,
+                        help="Optional destination latitude (deg). If omitted, chosen randomly in Bahamas bounds.")
+    parser.add_argument("--dest_lon", type=float, default=None,
+                        help="Optional destination longitude (deg). If omitted, chosen randomly in Bahamas bounds.")
     args = parser.parse_args()
     
     if gebco_data is None:
@@ -619,4 +855,16 @@ if __name__ == "__main__":
     else:
         print("="*54 + "\nSTARTING NEW SIMULATION\n" + "="*54)
         print(f"Using model: {args.model}")
-        run_one_simulation(visualize=True, model_path=args.model, max_steps=args.max_steps)
+        if args.start_lat is not None and args.start_lon is not None:
+            print(f"Start point (requested): lat={args.start_lat:.4f}, lon={args.start_lon:.4f}")
+        if args.dest_lat is not None and args.dest_lon is not None:
+            print(f"Destination (requested): lat={args.dest_lat:.4f}, lon={args.dest_lon:.4f}")
+        run_one_simulation(
+            visualize=True,
+            model_path=args.model,
+            max_steps=args.max_steps,
+            start_lat=args.start_lat,
+            start_lon=args.start_lon,
+            dest_lat=args.dest_lat,
+            dest_lon=args.dest_lon,
+        )

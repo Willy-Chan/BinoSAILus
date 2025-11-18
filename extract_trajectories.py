@@ -30,9 +30,13 @@ def in_bounds(lat: float, lon: float, bounds: Dict[str, float]) -> bool:
     )
 
 
-def count_top_mmsi(csv_path: str, bounds: Dict[str, float], top_n: int = 5) -> List[int]:
+def count_top_mmsi(csv_path: str, bounds: Dict[str, float], top_n: int = 5, vessel_type: int = None) -> List[int]:
+    """
+    Count top MMSI by number of records within bounds.
+    If vessel_type is specified (e.g., 36 for sailing vessels), filter by that type.
+    """
     counts: Dict[int, int] = {}
-    usecols = ["MMSI", "BaseDateTime", "LAT", "LON", "SOG", "COG", "Heading"]
+    usecols = ["MMSI", "BaseDateTime", "LAT", "LON", "SOG", "COG", "Heading", "VesselType"]
     for chunk in pd.read_csv(csv_path, usecols=usecols, chunksize=250_000):
         # Filter bounds early
         m = (
@@ -41,6 +45,9 @@ def count_top_mmsi(csv_path: str, bounds: Dict[str, float], top_n: int = 5) -> L
             & (chunk["LON"] >= bounds["min_lon"])
             & (chunk["LON"] <= bounds["max_lon"])
         )
+        # Filter by vessel type if specified
+        if vessel_type is not None:
+            m = m & (chunk["VesselType"] == vessel_type)
         sub = chunk.loc[m, ["MMSI"]]
         vc = sub["MMSI"].value_counts()
         for mmsi, cnt in vc.items():
@@ -50,8 +57,12 @@ def count_top_mmsi(csv_path: str, bounds: Dict[str, float], top_n: int = 5) -> L
 
 
 def load_rows_for_mmsi(
-    csv_path: str, target_mmsi: List[int], bounds: Dict[str, float]
+    csv_path: str, target_mmsi: List[int], bounds: Dict[str, float], max_timesteps: int = None
 ) -> Dict[int, List[dict]]:
+    """
+    Load rows for target MMSI within bounds.
+    If max_timesteps is specified, limit each ship's trajectory to that many points.
+    """
     data: Dict[int, List[dict]] = {m: [] for m in target_mmsi}
     usecols = ["MMSI", "BaseDateTime", "LAT", "LON", "SOG", "COG", "Heading"]
     for chunk in pd.read_csv(csv_path, usecols=usecols, chunksize=250_000):
@@ -71,6 +82,10 @@ def load_rows_for_mmsi(
         sub = sub.dropna(subset=["BaseDateTime", "LAT", "LON"])
         sub = sub.sort_values(["MMSI", "BaseDateTime"])
         for _, row in sub.iterrows():
+            mmsi = int(row["MMSI"])
+            # Limit timesteps per ship if specified
+            if max_timesteps is not None and len(data[mmsi]) >= max_timesteps:
+                continue
             rec = {
                 "time": row["BaseDateTime"].isoformat(),
                 "lat": float(row["LAT"]),
@@ -78,7 +93,7 @@ def load_rows_for_mmsi(
                 "sog_knots": float(row["SOG"]) if not pd.isna(row["SOG"]) else 0.0,
                 "cog_deg": float(row["COG"]) if not pd.isna(row["COG"]) else 0.0,
             }
-            data[int(row["MMSI"])].append(rec)
+            data[mmsi].append(rec)
     return data
 
 
@@ -229,9 +244,11 @@ def main():
     parser = argparse.ArgumentParser(description="Extract sample ship trajectories from AIS CSV.")
     parser.add_argument("--input", required=True, help="Path to AIS CSV file")
     parser.add_argument("--output", required=True, help="Path to output JSON")
-    parser.add_argument("--top_ships", type=int, default=5, help="Number of ships to include")
+    parser.add_argument("--top_ships", type=int, default=50, help="Number of ships to include")
+    parser.add_argument("--max_timesteps", type=int, default=500, help="Max timesteps per ship")
     parser.add_argument("--max_dests", type=int, default=10, help="Max destination segments per ship")
     parser.add_argument("--max_points_per_segment", type=int, default=10, help="Max points per segment (decimation)")
+    parser.add_argument("--vessel_type", type=int, default=36, help="VesselType code to filter (36=sailing vessel, None=all)")
     parser.add_argument("--min_lat", type=float, default=BAHAMAS_BOUNDS["min_lat"])
     parser.add_argument("--max_lat", type=float, default=BAHAMAS_BOUNDS["max_lat"])
     parser.add_argument("--min_lon", type=float, default=BAHAMAS_BOUNDS["min_lon"])
@@ -242,26 +259,31 @@ def main():
     csv_path = args.input
     output_path = args.output
 
-    print(f"Scanning '{csv_path}' for top {args.top_ships} MMSI within bounds {bounds}...")
-    top_mmsi = count_top_mmsi(csv_path, bounds, top_n=args.top_ships)
-    print(f"Top MMSI: {top_mmsi}")
+    vessel_type_str = f" (VesselType={args.vessel_type})" if args.vessel_type is not None else ""
+    print(f"Scanning '{csv_path}' for top {args.top_ships} MMSI within bounds {bounds}{vessel_type_str}...")
+    top_mmsi = count_top_mmsi(csv_path, bounds, top_n=args.top_ships, vessel_type=args.vessel_type)
+    print(f"Found {len(top_mmsi)} ships. Top MMSI: {top_mmsi[:10]}..." if len(top_mmsi) > 10 else f"Top MMSI: {top_mmsi}")
 
-    print("Loading rows for selected MMSI...")
-    rows_by_mmsi = load_rows_for_mmsi(csv_path, top_mmsi, bounds)
+    print(f"Loading rows for selected MMSI (max {args.max_timesteps} timesteps per ship)...")
+    rows_by_mmsi = load_rows_for_mmsi(csv_path, top_mmsi, bounds, max_timesteps=args.max_timesteps)
 
     print("Segmenting trajectories...")
     results = []
     for mmsi, rows in rows_by_mmsi.items():
+        if not rows:
+            continue
         rows_sorted = sorted(rows, key=lambda r: r["time"])
         segments = segment_trajectory(rows_sorted, max_destinations=args.max_dests, 
                                      max_points_per_segment=args.max_points_per_segment)
-        results.append({"mmsi": mmsi, "segments": segments})
-        print(f"MMSI {mmsi}: {len(segments)} segments")
+        if segments:  # Only include ships with valid segments
+            results.append({"mmsi": mmsi, "segments": segments})
+            total_points = sum(len(seg["points"]) for seg in segments)
+            print(f"MMSI {mmsi}: {len(segments)} segments, {total_points} total points")
 
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else ".", exist_ok=True)
     with open(output_path, "w") as f:
         json.dump({"bounds": bounds, "ships": results}, f, indent=2)
-    print(f"Wrote {output_path}")
+    print(f"Wrote {len(results)} ships to {output_path}")
 
 
 if __name__ == "__main__":
